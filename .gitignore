@@ -1,0 +1,10 @@
+# Build artifacts
+*.o
+*.bin
+*.dsk
+_FileInformation.txt
+error_output.txt
+
+# Python
+__pycache__/
+*.pyc
