@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="760" viewBox="0 0 980 760" role="img" aria-labelledby="title desc">
+  <title id="title">VisiCalc cell memory management</title>
+  <desc id="desc">Animated diagram showing coordinate lookup, descriptor resolution, allocation of 8-byte blocks, chaining for long cells, reads, and free-state markers.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f5f1e8; }
+      .panel { fill: #fffaf2; stroke: #5b5347; stroke-width: 2; rx: 14; }
+      .dir { fill: #dbe8d2; stroke: #35524a; stroke-width: 2; rx: 10; }
+      .block { fill: #f9dfb9; stroke: #815f2a; stroke-width: 2; rx: 10; }
+      .free { fill: #d7e7f6; stroke: #355c7d; stroke-width: 2; rx: 10; }
+      .note { fill: #fff; stroke: #5b5347; stroke-width: 1.5; rx: 10; }
+      .title { font: 700 26px Georgia, serif; fill: #2d2923; }
+      .h2 { font: 700 18px Georgia, serif; fill: #2d2923; }
+      .body { font: 14px 'Courier New', monospace; fill: #2d2923; }
+      .small { font: 12px 'Courier New', monospace; fill: #2d2923; }
+      .muted { fill: #655d52; }
+      .arrow { stroke: #aa3a2a; stroke-width: 3; fill: none; marker-end: url(#arrowHead); stroke-linecap: round; }
+      .link { stroke: #35524a; stroke-width: 3; fill: none; marker-end: url(#arrowHead2); stroke-linecap: round; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 6s ease-in-out infinite; }
+      .travelA { animation: appearA 12s linear infinite; }
+      .travelB { animation: appearB 12s linear infinite; }
+      .travelC { animation: appearC 12s linear infinite; }
+      .fade1 { animation: fade1 12s linear infinite; }
+      .fade2 { animation: fade2 12s linear infinite; }
+      .fade3 { animation: fade3 12s linear infinite; }
+      .fade4 { animation: fade4 12s linear infinite; }
+      .fade5 { animation: fade5 12s linear infinite; }
+      .scan { stroke-dasharray: 9 9; animation: scan 3s linear infinite; }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+      }
+      @keyframes appearA {
+        0%, 8% { opacity: 0; }
+        10%, 28% { opacity: 1; }
+        30%, 100% { opacity: 0; }
+      }
+      @keyframes appearB {
+        0%, 30% { opacity: 0; }
+        34%, 52% { opacity: 1; }
+        54%, 100% { opacity: 0; }
+      }
+      @keyframes appearC {
+        0%, 56% { opacity: 0; }
+        60%, 82% { opacity: 1; }
+        84%, 100% { opacity: 0; }
+      }
+      @keyframes fade1 {
+        0%, 18% { opacity: 1; }
+        22%, 100% { opacity: .2; }
+      }
+      @keyframes fade2 {
+        0%, 24% { opacity: .2; }
+        28%, 46% { opacity: 1; }
+        50%, 100% { opacity: .2; }
+      }
+      @keyframes fade3 {
+        0%, 48% { opacity: .2; }
+        52%, 70% { opacity: 1; }
+        74%, 100% { opacity: .2; }
+      }
+      @keyframes fade4 {
+        0%, 72% { opacity: .2; }
+        76%, 92% { opacity: 1; }
+        96%, 100% { opacity: .2; }
+      }
+      @keyframes fade5 {
+        0%, 78% { opacity: 0; }
+        82%, 96% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes scan {
+        from { stroke-dashoffset: 18; }
+        to { stroke-dashoffset: 0; }
+      }
+    </style>
+    <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#aa3a2a"/>
+    </marker>
+    <marker id="arrowHead2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#35524a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="980" height="760"/>
+  <text class="title" x="40" y="48">VisiCalc Cell Memory Management</text>
+  <text class="body muted" x="40" y="76">Directory lookup -&gt; 2-byte descriptor -&gt; 8-byte block chain -&gt; read/free walk</text>
+
+  <rect class="panel" x="36" y="100" width="280" height="250"/>
+  <text class="h2" x="56" y="130">1. Coordinate Directory</text>
+  <text class="body" x="56" y="156">Current cell: B3</text>
+  <rect class="dir fade1" x="56" y="182" width="240" height="42"/>
+  <text class="body" x="70" y="207">$95/$96 = column,row</text>
+  <rect class="dir fade1" x="56" y="236" width="240" height="42"/>
+  <text class="body" x="70" y="261">L5F4C computes descriptor</text>
+  <rect class="dir pulse fade1" x="56" y="290" width="240" height="42"/>
+  <text class="body" x="70" y="315">descriptor @ ($71),0..1</text>
+
+  <rect class="panel" x="344" y="100" width="280" height="250"/>
+  <text class="h2" x="364" y="130">2. Descriptor Entry</text>
+  <rect class="note fade2" x="364" y="168" width="240" height="60"/>
+  <text class="body" x="382" y="192">Empty cell</text>
+  <text class="body" x="382" y="214">00 00</text>
+  <rect class="note fade2" x="364" y="246" width="240" height="84"/>
+  <text class="body" x="382" y="270">After allocation</text>
+  <text class="body" x="382" y="292">low byte = ptr to block head</text>
+  <text class="body" x="382" y="314">high byte = ptr high</text>
+
+  <rect class="panel" x="652" y="100" width="292" height="250"/>
+  <text class="h2" x="672" y="130">3. 8-Byte Pool Blocks</text>
+  <rect class="free fade2" x="672" y="165" width="252" height="48"/>
+  <text class="body" x="688" y="194">Free block: byte0 bit0 = 1</text>
+  <rect class="block fade3" x="672" y="226" width="252" height="48"/>
+  <text class="body" x="688" y="255">Allocated head: [next][payload...]</text>
+  <rect class="block fade4" x="672" y="287" width="252" height="48"/>
+  <text class="body" x="688" y="316">Continuation: [next][payload...]</text>
+
+  <rect class="panel" x="36" y="388" width="908" height="320"/>
+  <text class="h2" x="56" y="420">4. Animated Flow</text>
+
+  <rect class="dir fade1" x="62" y="448" width="170" height="64"/>
+  <text class="body" x="80" y="474">B3 descriptor slot</text>
+  <text class="body" x="80" y="498">00 00 -&gt; ptr</text>
+
+  <rect class="free fade2" x="302" y="448" width="184" height="64"/>
+  <text class="body" x="324" y="474">scan free pool</text>
+  <text class="body" x="324" y="498">step backward by 8</text>
+  <path class="arrow scan fade2" d="M250 480 C270 460, 286 460, 302 480"/>
+
+  <rect class="block fade3" x="556" y="438" width="160" height="84"/>
+  <text class="small" x="574" y="462">Block A</text>
+  <text class="small" x="574" y="486">0-1 next ptr</text>
+  <text class="small" x="574" y="506">2-7 payload</text>
+
+  <rect class="block fade4" x="756" y="438" width="160" height="84"/>
+  <text class="small" x="774" y="462">Block B</text>
+  <text class="small" x="774" y="486">0-1 next ptr</text>
+  <text class="small" x="774" y="506">2-7 payload</text>
+
+  <path class="link fade3" d="M232 480 C300 480, 420 480, 556 480"/>
+  <path class="link fade4" d="M716 480 C730 480, 742 480, 756 480"/>
+
+  <text class="body muted fade3" x="540" y="550">Short cell: one block is enough</text>
+  <text class="body muted fade4" x="704" y="576">Long cell: new head points at prior block</text>
+
+  <rect class="note fade5" x="86" y="602" width="808" height="74"/>
+  <text class="body" x="108" y="628">Read path: resolve descriptor, copy bytes 2-7, follow next pointer until 00 00.</text>
+  <text class="body" x="108" y="652">Free path: walk chain, zero bytes 0-1, and return each 8-byte block to the pool.</text>
+
+  <g class="travelA">
+    <circle cx="146" cy="480" r="10" fill="#aa3a2a"/>
+    <path class="arrow" d="M156 480 C220 480, 260 480, 320 480"/>
+  </g>
+  <g class="travelB">
+    <circle cx="398" cy="480" r="10" fill="#aa3a2a"/>
+    <path class="arrow" d="M408 480 C450 480, 500 480, 556 480"/>
+  </g>
+  <g class="travelC">
+    <circle cx="636" cy="480" r="10" fill="#aa3a2a"/>
+    <path class="arrow" d="M646 480 C690 480, 724 480, 756 480"/>
+  </g>
+</svg>
