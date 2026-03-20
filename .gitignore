@@ -4,6 +4,7 @@
 *.dsk
 _FileInformation.txt
 error_output.txt
+merlin/vc
 
 # Python
 __pycache__/
