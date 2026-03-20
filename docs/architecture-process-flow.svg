@@ -132,7 +132,7 @@
     <text class="h2" x="94" y="182">Startup</text>
     <text class="body" x="94" y="208">L5AE3 init state</text>
     <text class="body" x="94" y="230">L0881 ROM/hardware</text>
-    <text class="small" x="94" y="254">zero page, workspace, flags</text>
+    <text class="small" x="94" y="254">ZP, workspace, flags</text>
   </g>
 
   <g class="pulse2" transform-origin="454px 210px">
@@ -140,7 +140,7 @@
     <text class="h2" x="378" y="182">Keyboard/Input</text>
     <text class="body" x="378" y="208">L0E0C poll KBD</text>
     <text class="body" x="378" y="230">32-byte key queue</text>
-    <text class="small" x="378" y="254">decode control keys and edits</text>
+    <text class="small" x="378" y="254">decode ctrl keys + edits</text>
   </g>
 
   <g class="pulse3" transform-origin="738px 210px">
@@ -148,15 +148,15 @@
     <text class="h2" x="662" y="182">Command Loop</text>
     <text class="body" x="662" y="208">L5B43 dispatch</text>
     <text class="body" x="662" y="230">cursor, slash cmds</text>
-    <text class="small" x="662" y="254">edit or navigate current cell</text>
+    <text class="small" x="662" y="254">edit or navigate cell</text>
   </g>
 
   <g class="pulse4" transform-origin="170px 465px">
     <rect class="storage fadeD" x="70" y="405" width="200" height="120"/>
     <text class="h2" x="94" y="437">Cell Storage</text>
     <text class="body" x="94" y="463">resolve $95/$96</text>
-    <text class="body" x="94" y="485">descriptor + cell data</text>
-    <text class="small" x="94" y="509">arrays and block-backed contents</text>
+    <text class="body" x="94" y="485">descriptor + payload</text>
+    <text class="small" x="94" y="509">arrays + block storage</text>
   </g>
 
   <g class="pulse5" transform-origin="454px 465px">
@@ -164,7 +164,7 @@
     <text class="h2" x="378" y="437">Formula Engine</text>
     <text class="body" x="378" y="463">L45A6 parser</text>
     <text class="body" x="378" y="485">recalc dependencies</text>
-    <text class="small" x="378" y="509">numeric eval and error paths</text>
+    <text class="small" x="378" y="509">numeric eval + errors</text>
   </g>
 
   <g class="pulse6" transform-origin="738px 465px">
@@ -183,7 +183,7 @@
   <path class="loop" d="M170 405 C170 340, 170 315, 170 270"/>
   <path class="loop" d="M838 465 C910 465, 950 430, 950 340 C950 230, 930 130, 770 120 C520 106, 260 110, 170 150"/>
 
-  <text class="small" x="865" y="610">Main loop: L0DF0 -&gt; L5B43 -&gt; update state -&gt; render -&gt; repeat</text>
+  <text class="small" x="72" y="610">Main loop: L0DF0 -&gt; L5B43 -&gt; update state -&gt; render -&gt; repeat</text>
 
   <path class="loop trace1" d="M270 210 C300 210, 324 210, 354 210"/>
   <path class="loop trace2" d="M554 210 C584 210, 608 210, 638 210"/>
@@ -202,15 +202,15 @@
   <rect class="card" x="864" y="150" width="142" height="375"/>
   <text class="h2" x="886" y="182">Signals</text>
   <text class="body" x="886" y="218">Startup:</text>
-  <text class="small" x="886" y="238">hardware, memory, flags</text>
+  <text class="small" x="886" y="238">hw, mem, flags</text>
   <text class="body" x="886" y="280">Input:</text>
-  <text class="small" x="886" y="300">key queue, edit buffer</text>
+  <text class="small" x="886" y="300">key queue, edits</text>
   <text class="body" x="886" y="342">Storage:</text>
-  <text class="small" x="886" y="362">current cell, descriptors</text>
+  <text class="small" x="886" y="362">cell descriptors</text>
   <text class="body" x="886" y="404">Recalc:</text>
-  <text class="small" x="886" y="424">parser, dependencies</text>
+  <text class="small" x="886" y="424">parser, deps</text>
   <text class="body" x="886" y="466">Display:</text>
-  <text class="small" x="886" y="486">window refresh via ROM</text>
+  <text class="small" x="886" y="486">window via ROM</text>
 
   <text class="small" x="72" y="566">Top row: boot and event intake. Bottom row: worksheet state mutation and visible output.</text>
   <text class="small" x="72" y="588">Red loop arrows highlight the repeating runtime path after initialization.</text>

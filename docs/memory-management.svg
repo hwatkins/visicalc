@@ -111,9 +111,9 @@
   <rect class="free fade2" x="672" y="165" width="252" height="48"/>
   <text class="body" x="688" y="194">Free block: byte0 bit0 = 1</text>
   <rect class="block fade3" x="672" y="226" width="252" height="48"/>
-  <text class="body" x="688" y="255">Allocated head: [next][payload...]</text>
+  <text class="body" x="688" y="255">Alloc'd: [next][payload...]</text>
   <rect class="block fade4" x="672" y="287" width="252" height="48"/>
-  <text class="body" x="688" y="316">Continuation: [next][payload...]</text>
+  <text class="body" x="688" y="316">Cont'd: [next][payload...]</text>
 
   <rect class="panel" x="36" y="388" width="908" height="320"/>
   <text class="h2" x="56" y="420">4. Animated Flow</text>
@@ -141,7 +141,7 @@
   <path class="link fade4" d="M716 480 C730 480, 742 480, 756 480"/>
 
   <text class="body muted fade3" x="540" y="550">Short cell: one block is enough</text>
-  <text class="body muted fade4" x="704" y="576">Long cell: new head points at prior block</text>
+  <text class="body muted fade4" x="704" y="576">Long cell: blocks chained</text>
 
   <rect class="note fade5" x="86" y="602" width="808" height="74"/>
   <text class="body" x="108" y="628">Read path: resolve descriptor, copy bytes 2-7, follow next pointer until 00 00.</text>
