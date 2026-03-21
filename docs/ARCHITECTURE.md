@@ -4,6 +4,17 @@ This document describes the high-level architecture of VisiCalc (VC-208B0-AP2)
 for the Apple II, based on analysis of the Brutal Deluxe disassembly and the
 [VisiCalc User's Guide](10911-2212_VisiCalc_Apple_II_Jan82.pdf) (January 1982).
 
+![Animated overview of the VisiCalc architecture flow](./architecture-process-flow.svg)
+
+The animated overview above shows the main runtime path described in this
+document:
+
+- startup initializes hardware, workspace, and state
+- the main loop polls the keyboard and drains the input queue
+- command and edit handlers resolve the current cell and update storage
+- formula parsing and recalculation run when cell contents change
+- the display layer renders the updated window through Apple II ROM routines
+
 ## Memory Map
 
 VisiCalc occupies three regions of the Apple II's 64K address space:
